@@ -1,0 +1,12 @@
+# Built programs
+SmartBasket
+SmartBasket_stubs
+*.exe
+*.o
+tests/test_search
+tests/test_sort
+tests/test_hash
+tests/test_optimization
+
+# Editor files
+.vscode/
