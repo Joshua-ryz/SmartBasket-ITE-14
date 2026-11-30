@@ -10,3 +10,5 @@ tests/test_optimization
 
 # Editor files
 .vscode/
+tests/test_product
+test_product_tmp.txt
