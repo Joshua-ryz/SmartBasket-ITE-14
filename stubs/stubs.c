@@ -1,11 +1,19 @@
-/* TEMPORARY PLACEHOLDERS so main.c compiles and runs before teammates finish.
- * Build with:  gcc -Wall -Wextra -std=c11 -Iinclude src/main.c src/product.c stubs/stubs.c -o SmartBasket
- * Once the real search.c/sort.c/hash.c/optimization.c/benchmark.c exist, stop using this file. */
+/* TEMPORARY PLACEHOLDERS so the program compiles and runs before teammates finish.
+ *
+ * Build with:
+ *   gcc -Wall -Wextra -std=c11 -Iinclude src/main.c src/product.c src/benchmark.c stubs/stubs.c -o SmartBasket
+ * (or:  make stubs)
+ *
+ * These are NOT real implementations: the sorts do not count comparisons, the hash
+ * table is a plain array, and Divide-and-Conquer just repeats Greedy.
+ * Once the real search.c / sort.c / hash.c / optimization.c exist, stop using this file.
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "engine.h"
 
+/* ---------------- search ---------------- */
 int linearSearch(const Product *p, int n, int id, int *c)
 {
     int cnt = 0;
@@ -36,6 +44,7 @@ int linearSearchByName(const Product *p, int n, const char *name, int *c)
     return -1;
 }
 
+/* ---------------- sort (qsort wrappers) ---------------- */
 static SortCriteria g_crit;
 static int cmp(const void *a, const void *b)
 {
@@ -55,36 +64,69 @@ STUB_SORT(mergeSort)
 STUB_SORT(heapSort)
 STUB_SORT(quickSort)
 
-struct HashTable { Product *items; int count, cap, buckets; };
+/* ---------------- hash (plain array) ---------------- */
+struct HashTable { Product *items; int count, cap, buckets; long probes; };
 HashTable *createHashTable(int capacity)
 {
     HashTable *t = malloc(sizeof *t);
-    t->cap = 16; t->count = 0; t->buckets = capacity;
+    t->cap = 16; t->count = 0; t->buckets = capacity; t->probes = 0;
     t->items = malloc((size_t)t->cap * sizeof(Product));
     return t;
 }
 int hashInsert(HashTable *t, const Product *p)
 {
-    for (int i = 0; i < t->count; i++) if (t->items[i].productID == p->productID) return 0;
+    for (int i = 0; i < t->count; i++) { t->probes++; if (t->items[i].productID == p->productID) return 0; }
     if (t->count == t->cap) { t->cap *= 2; t->items = realloc(t->items, (size_t)t->cap * sizeof(Product)); }
     t->items[t->count++] = *p;
     return 1;
 }
 int hashLookup(HashTable *t, int id, Product *r)
 {
-    for (int i = 0; i < t->count; i++) if (t->items[i].productID == id) { *r = t->items[i]; return 1; }
+    for (int i = 0; i < t->count; i++) { t->probes++; if (t->items[i].productID == id) { *r = t->items[i]; return 1; } }
     return 0;
 }
 int hashDelete(HashTable *t, int id)
 {
-    for (int i = 0; i < t->count; i++) if (t->items[i].productID == id) { t->items[i] = t->items[--t->count]; return 1; }
+    for (int i = 0; i < t->count; i++) { t->probes++; if (t->items[i].productID == id) { t->items[i] = t->items[--t->count]; return 1; } }
     return 0;
 }
 void freeHashTable(HashTable *t) { if (t) { free(t->items); free(t); } }
+void hashGetStats(const HashTable *t, HashStats *o)
+{
+    o->capacity = t->buckets; o->items = t->count; o->loadFactor = (double)t->count / t->buckets;
+    o->probes = t->probes; o->longestChain = 0;
+}
+void hashResetProbes(HashTable *t) { t->probes = 0; }
 void hashPrintStats(const HashTable *t) { printf("[stub] %d item(s), %d bucket(s)\n", t->count, t->buckets); }
 
-void greedyOptimization(const Product *p, int n, float b)
-{ (void)p; (void)n; (void)b; printf("[stub] greedyOptimization not implemented yet\n"); }
+/* ---------------- optimization (both use Greedy) ---------------- */
+static int ratioOrder(const void *a, const void *b)
+{
+    const Product *x = *(const Product *const *)a, *y = *(const Product *const *)b;
+    float rx = x->valueScore / x->price, ry = y->valueScore / y->price;
+    return (rx < ry) - (rx > ry);   /* highest ratio first */
+}
+OptResult greedySelect(const Product *p, int n, float budget)
+{
+    OptResult r = {0, 0.0f, 0.0f};
+    const Product **order = malloc((size_t)n * sizeof *order);
+    for (int i = 0; i < n; i++) order[i] = &p[i];
+    qsort(order, (size_t)n, sizeof *order, ratioOrder);
+    for (int i = 0; i < n; i++) {
+        if (r.totalCost + order[i]->price <= budget) {
+            r.totalCost += order[i]->price; r.totalValue += order[i]->valueScore; r.selectedCount++;
+        }
+    }
+    free(order);
+    return r;
+}
+OptResult meetInTheMiddleSelect(const Product *p, int n, float budget) { return greedySelect(p, n, budget); }
+
+static void printResult(const char *title, OptResult r, float budget)
+{
+    printf("[stub] %s: %d item(s), cost %.2f, value %.1f, remaining %.2f\n",
+           title, r.selectedCount, r.totalCost, r.totalValue, budget - r.totalCost);
+}
+void greedyOptimization(const Product *p, int n, float b) { printResult("greedy", greedySelect(p, n, b), b); }
 void divideAndConquerOptimization(const Product *p, int n, float b)
-{ (void)p; (void)n; (void)b; printf("[stub] divideAndConquerOptimization not implemented yet\n"); }
-void runBenchmarks(int size) { printf("[stub] runBenchmarks(%d) not implemented yet\n", size); }
+{ printResult("divide-and-conquer (really greedy)", meetInTheMiddleSelect(p, n, b), b); }

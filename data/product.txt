@@ -1,0 +1,44 @@
+# SmartBasket product records
+# Format: ID|name|category|price|stock|valueScore
+# Prices are in pesos. valueScore (1-10) is the usefulness score used by the budget optimizer.
+# Lines starting with # and blank lines are ignored. Product IDs must be unique.
+1001|Rice|Grains|60.00|50|10
+1002|Milk|Dairy|45.00|30|8
+1003|Bread|Bakery|35.00|40|7
+1004|Eggs|Dairy|90.00|25|9
+1005|Biscuits|Snacks|25.00|60|4
+1006|Corned Beef|Canned|38.00|45|7
+1007|Sardines|Canned|22.00|80|6
+1008|Instant Noodles|Grains|14.00|120|5
+1009|Cooking Oil|Condiments|65.00|35|8
+1010|Soy Sauce|Condiments|28.00|50|5
+1011|Vinegar|Condiments|24.00|50|4
+1012|Iodized Salt|Condiments|15.00|70|6
+1013|White Sugar|Condiments|58.00|40|6
+1014|Coffee Sachet|Drinks|8.00|200|5
+1015|Bottled Water|Drinks|20.00|150|7
+1016|Orange Juice|Drinks|55.00|30|4
+1017|Chicken Breast|Meat|180.00|20|9
+1018|Pork Belly|Meat|260.00|15|7
+1019|Tilapia|Meat|120.00|25|8
+1020|Banana|Produce|45.00|60|6
+1021|Tomato|Produce|50.00|40|6
+1022|Onion|Produce|80.00|35|7
+1023|Garlic|Produce|120.00|30|6
+1024|Potato|Produce|90.00|40|6
+1025|Carrots|Produce|70.00|35|5
+1026|Cabbage|Produce|55.00|30|5
+1027|Cheese Slices|Dairy|85.00|25|5
+1028|Butter|Dairy|75.00|20|5
+1029|Oatmeal|Grains|68.00|30|6
+1030|Pasta|Grains|48.00|45|5
+1031|Tomato Sauce|Canned|20.00|60|4
+1032|Peanut Butter|Condiments|95.00|20|4
+1033|Potato Chips|Snacks|35.00|80|3
+1034|Chocolate Bar|Snacks|30.00|70|3
+1035|Dishwashing Liquid|Household|42.00|40|5
+1036|Laundry Detergent|Household|110.00|30|7
+1037|Toilet Paper|Household|65.00|50|8
+1038|Bath Soap|Personal Care|32.00|60|6
+1039|Shampoo Sachet|Personal Care|7.00|150|4
+1040|Toothpaste|Personal Care|58.00|45|7
