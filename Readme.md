@@ -72,12 +72,12 @@ The folder name must be lowercase `include`. Linux and macOS treat `Include` and
 
 ## Who owns what
 
-| Module | Files | Member |
+| Module | Files | Member Contributed|
 |---|---|---|
 | Searching | `search.h`, `search.c` | Adelin |
 | Sorting | `sort.h`, `sort.c` | Lariosa |
 | Hash table | `hash.h`, `hash.c` | Collado |
-| Budget optimization | `optimization.h`, `optimization.c` | Termoso |
+| Budget optimization | `optimization.h`, `optimization.c` | Termoso, Adelin, Lariosa, Collado |
 | Product management, menu, integration | `product.*`, `engine.h`, `main.c` | Termoso |
 | Benchmarking | `benchmark.h`, `benchmark.c` | Lariosa coordinates, everyone contributes |
 
