@@ -1,11 +1,3 @@
-/* Tests for product.c (the Product Management module).
- *
- * Run with:   make test
- * or:         gcc -Wall -Wextra -std=c11 -Iinclude tests/test_product.c src/product.c -o tests/test_product
- *
- * Each test function checks one feature. CHECK(...) prints a FAIL line when
- * a condition is false; the program returns 1 if anything failed.
- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -23,9 +15,6 @@ static int g_failed = 0;
         }                                                             \
     } while (0)
 
-/* ------------------------------------------------------------------
- * Helpers
- * ------------------------------------------------------------------ */
 
 static Product makeProduct(int id, const char *name, const char *category,
                            float price, int stock, float value)
@@ -56,7 +45,6 @@ static int sameProduct(const Product *a, const Product *b)
         && sameFloat(a->valueScore, b->valueScore);
 }
 
-/* An inventory holding the handout's five example products. */
 static Inventory *makeSampleInventory(void)
 {
     Inventory *inv = inventoryCreate(0);
@@ -73,9 +61,6 @@ static Inventory *makeSampleInventory(void)
     return inv;
 }
 
-/* ------------------------------------------------------------------
- * Tests
- * ------------------------------------------------------------------ */
 
 static void testCreate(void)
 {
@@ -145,7 +130,7 @@ static void testGrowth(void)
 {
     printf("testGrowth\n");
 
-    Inventory *inv = inventoryCreate(2);   /* tiny, so it must grow */
+    Inventory *inv = inventoryCreate(2);   
     int allAdded = 1;
 
     for (int i = 1; i <= 500; i++) {
@@ -214,7 +199,7 @@ static void testDelete(void)
 {
     printf("testDelete\n");
 
-    Inventory *inv = makeSampleInventory();   /* IDs: 1001 1002 1003 1004 1005 */
+    Inventory *inv = makeSampleInventory();   
 
     CHECK(deleteProduct(inv, 1003) == 1, "deleting a middle product succeeds");
     CHECK(inv->count == 4, "count goes down by 1");
@@ -260,7 +245,6 @@ static void testClone(void)
     }
     CHECK(same, "clone has the same data");
 
-    /* Changing the copy must not touch the original. */
     copy->items[0].price = 999.0f;
     deleteProduct(copy, 1002);
     CHECK(sameFloat(inv->items[0].price, 60.0f), "changing the clone does not change the original");
@@ -298,7 +282,6 @@ static void testFiles(void)
     }
     CHECK(same, "products survive a save and load round trip");
 
-    /* A name with spaces must survive too. */
     Inventory *spaces = inventoryCreate(0);
     Product sp = makeProduct(42, "Brown Rice 5kg", "Grains and Cereals", 250.5f, 7, 9.5f);
     addProduct(spaces, &sp);
@@ -309,16 +292,15 @@ static void testFiles(void)
     inventoryFree(spaces);
     inventoryFree(spaces2);
 
-    /* Loading a messy file: comments, blank lines, bad lines, duplicates. */
     FILE *fp = fopen(path, "w");
     if (fp != NULL) {
         fprintf(fp, "# a comment line\n");
         fprintf(fp, "\n");
         fprintf(fp, "1|Rice|Grains|60.00|50|10\n");
         fprintf(fp, "this line is garbage\n");
-        fprintf(fp, "2|Milk|Dairy|45.00|30\n");          /* missing a field */
-        fprintf(fp, "3|Bread|Bakery|-5.00|40|7\n");      /* invalid price   */
-        fprintf(fp, "1|Rice again|Grains|60.00|50|10\n"); /* duplicate ID  */
+        fprintf(fp, "2|Milk|Dairy|45.00|30\n");          
+        fprintf(fp, "3|Bread|Bakery|-5.00|40|7\n");      
+        fprintf(fp, "1|Rice again|Grains|60.00|50|10\n"); 
         fprintf(fp, "4|Eggs|Dairy|90.00|25|9\n");
         fclose(fp);
     }
@@ -337,20 +319,18 @@ static void testFiles(void)
 
     inventoryFree(loaded);
     inventoryFree(inv);
-    remove(path);   /* clean up the temporary file */
+    remove(path);   
 }
 
 static void testDisplaySafety(void)
 {
     printf("testDisplaySafety\n");
 
-    /* These print a line or nothing; the point is that they do not crash. */
     displayProducts(NULL);
     displayProduct(NULL);
     CHECK(1, "displaying NULL is safe");
 }
 
-/* ------------------------------------------------------------------ */
 
 int main(void)
 {

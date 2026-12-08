@@ -1,16 +1,3 @@
-/* benchmark.c: measures and compares the algorithms of SmartBasket.
- *
- * runBenchmarks(n) builds a reproducible dataset of n products (same seed
- * every time) and measures:
- *   1. Searching      Linear vs Binary          (comparisons, time)
- *   2. Sorting        4 algorithms, 3 input orders (comparisons, swaps, time, correctness)
- *   3. Hashing        4 load factors            (probes, time)
- *   4. Optimization   Greedy vs Meet-in-the-Middle (cost, value, time)
- *   5. Memory         estimated sizes
- *
- * Time is measured with clock(). Because clock() is coarse (about 1 ms on
- * Windows), fast operations are repeated many times and the average is shown.
- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,12 +11,6 @@
 #define HASH_LOOKUPS               200000
 #define RNG_SEED                   2463534242u
 
-/* ==================================================================
- * Small helpers
- * ================================================================== */
-
-/* Our own random generator, so every computer gets the same dataset
- * (rand() gives different numbers on different systems). */
 static uint32_t g_rng = RNG_SEED;
 
 static uint32_t nextRand(void)
@@ -344,9 +325,6 @@ static void benchHash(const Product *data, int n)
     printf("Probes = key comparisons. Lower load factor = shorter chains = fewer probes.\n");
 }
 
-/* ==================================================================
- * 4. Budget optimization
- * ================================================================== */
 
 static void benchOptimization(const Product *data, int n)
 {
@@ -395,10 +373,6 @@ static void benchOptimization(const Product *data, int n)
            "so its value must always be at least Greedy's.\n");
 }
 
-/* ==================================================================
- * 5. Memory (estimates)
- * ================================================================== */
-
 static void printMemory(int n)
 {
     double kb = (double)n * (double)sizeof(Product) / 1024.0;
@@ -408,9 +382,6 @@ static void printMemory(int n)
     printf("Merge Sort needs about one extra copy: ~%.1f KB. The other sorts need almost none.\n", kb);
 }
 
-/* ==================================================================
- * Public entry point
- * ================================================================== */
 
 void runBenchmarks(int datasetSize)
 {
@@ -431,7 +402,7 @@ void runBenchmarks(int datasetSize)
         return;
     }
 
-    g_rng = RNG_SEED;   /* same dataset every time */
+    g_rng = RNG_SEED;   
     generateDataset(data, n);
 
     printf("\n==========================================================\n");

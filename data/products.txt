@@ -1,7 +1,3 @@
-# SmartBasket product records
-# Format: ID|name|category|price|stock|valueScore
-# Prices are in pesos. valueScore (1-10) is the usefulness score used by the budget optimizer.
-# Lines starting with # and blank lines are ignored. Product IDs must be unique.
 1001|Rice|Grains|60.00|50|10
 1002|Milk|Dairy|45.00|30|8
 1003|Bread|Bakery|35.00|40|7

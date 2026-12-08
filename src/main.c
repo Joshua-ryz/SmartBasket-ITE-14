@@ -4,10 +4,6 @@
 #include <time.h>
 #include "engine.h"
 
-/* ==================================================================
- * Input helpers
- * ================================================================== */
-
 static int readLine(const char *prompt, char *buf, size_t size)
 {
     printf("%s", prompt);
@@ -38,8 +34,6 @@ static int readFloat(const char *prompt, float *out)
     }
 }
 
-/* Ask until the answer is between min and max. If input ends (EOF),
- * return max, which is always the "Back/Exit" option in our menus. */
 static int readChoice(const char *prompt, int min, int max)
 {
     int v;
@@ -74,12 +68,6 @@ static int readNewProduct(Product *p)
     return 1;
 }
 
-/* ==================================================================
- * Startup data
- * ================================================================== */
-
-/* Load data/products.txt. If it is missing or empty, use the five
- * example products from the project handout so the demo still works. */
 static void loadInitialData(Inventory *inv)
 {
     int loaded = loadProductsFromFile(inv, PRODUCTS_FILE);
@@ -98,10 +86,6 @@ static void loadInitialData(Inventory *inv)
     };
     for (size_t i = 0; i < sizeof sample / sizeof sample[0]; i++) addProduct(inv, &sample[i]);
 }
-
-/* ==================================================================
- * 02 SEARCH PRODUCTS
- * ================================================================== */
 
 static int isSortedByID(const Inventory *inv)
 {
@@ -167,17 +151,11 @@ static void searchMenu(Inventory *inv)
             showSearchResult(inv, idx, comparisons);
 
         } else if (choice == 5) {
-            /* Sorting by ID is the one sort we apply to the real inventory,
-             * because Binary Search needs it. Other sorts use copies. */
             mergeSort(inv->items, inv->count, SORT_BY_ID, NULL);
             printf("Inventory is now sorted by product ID.\n");
         }
     } while (choice != 6);
 }
-
-/* ==================================================================
- * 03 SORT PRODUCTS
- * ================================================================== */
 
 typedef void (*SortFn)(Product *, int, SortCriteria, SortStats *);
 
@@ -204,7 +182,6 @@ static SortCriteria chooseCriteria(void)
     return (SortCriteria)(readChoice("Select criteria: ", 1, 5) - 1);
 }
 
-/* Sort a COPY with one algorithm and return its statistics. */
 static Inventory *sortCopy(const Inventory *inv, const SortAlgo *algo,
                            SortCriteria criteria, SortStats *stats, double *ms)
 {
@@ -266,12 +243,6 @@ static void sortMenu(Inventory *inv)
         }
     } while (choice != 6);
 }
-
-/* ==================================================================
- * 04 HASH MANAGEMENT
- * The hash table is rebuilt from the inventory when this menu opens,
- * so it always matches the product list.
- * ================================================================== */
 
 static HashTable *buildHashTable(const Inventory *inv, int capacity)
 {
@@ -354,10 +325,6 @@ static void hashMenu(Inventory *inv)
     freeHashTable(table);
 }
 
-/* ==================================================================
- * 05 SHOPPING CART
- * ================================================================== */
-
 typedef struct {
     int productID;
     int quantity;
@@ -376,8 +343,6 @@ static int findInCart(const Cart *cart, int productID)
     return -1;
 }
 
-/* Totals use the live price in the inventory. Items whose product was
- * deleted are skipped. */
 static void cartTotals(const Cart *cart, const Inventory *inv, float *cost, float *value)
 {
     *cost = 0.0f;
@@ -494,10 +459,6 @@ static void cartMenu(Cart *cart, const Inventory *inv)
     } while (choice != 6);
 }
 
-/* ==================================================================
- * 06 BUDGET OPTIMIZER
- * ================================================================== */
-
 static void timedGreedy(const Product *items, int n, float budget)
 {
     printf("\n--- GREEDY (value-to-price ratio) ---\n");
@@ -533,10 +494,6 @@ static void optimizerMenu(const Inventory *inv)
         float budget;
         if (!readFloat("Enter your budget: ", &budget)) return;
         if (budget <= 0.0f) { printf("Budget must be greater than zero.\n"); continue; }
-
-        /* Meet-in-the-Middle is exponential in n/2, so it only receives
-         * the first MAX_DC_ITEMS products. When comparing, Greedy gets the
-         * SAME candidates so the experiment is fair. */
         int n = inv->count;
         int limited = (n > MAX_DC_ITEMS) ? MAX_DC_ITEMS : n;
 
@@ -560,10 +517,6 @@ static void optimizerMenu(const Inventory *inv)
     } while (choice != 4);
 }
 
-/* ==================================================================
- * 07 ALGORITHM BENCHMARK
- * ================================================================== */
-
 static void benchmarkMenu(void)
 {
     static const int sizes[5] = {100, 500, 1000, 5000, 10000};
@@ -586,10 +539,6 @@ static void benchmarkMenu(void)
         }
     } while (choice != 7);
 }
-
-/* ==================================================================
- * MAIN MENU
- * ================================================================== */
 
 static void printMainMenu(void)
 {
@@ -641,9 +590,7 @@ int main(void)
     char answer[16];
     readLine("Save product changes to file? (y/n): ", answer, sizeof answer);
     if (answer[0] == 'y' || answer[0] == 'Y') {
-        printf(saveProductsToFile(inv, PRODUCTS_FILE) ? "Saved to %s\n"
-                                                      : "Could not save to %s\n",
-               PRODUCTS_FILE);
+        printf(saveProductsToFile(inv, PRODUCTS_FILE) ? "Saved to %s\n": "Could not save to %s\n",PRODUCTS_FILE);
     }
 
     inventoryFree(inv);

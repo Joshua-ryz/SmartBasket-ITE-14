@@ -12,10 +12,9 @@ typedef enum {
 
 typedef struct {
     long comparisons;
-    long swaps;        /* swaps or data movements */
+    long swaps;        
 } SortStats;
 
-/* Every sort works IN PLACE (ascending). "stats" may be NULL. */
 void insertionSort(Product *products, int size, SortCriteria criteria, SortStats *stats);
 void mergeSort(Product *products, int size, SortCriteria criteria, SortStats *stats);
 void heapSort(Product *products, int size, SortCriteria criteria, SortStats *stats);

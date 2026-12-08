@@ -5,11 +5,6 @@
 
 #define DEFAULT_CAPACITY 16
 
-/* ==================================================================
- * Internal helpers (static = visible only inside this file)
- * ================================================================== */
-
-/* A product is valid if every field makes sense. */
 static int validateProduct(const Product *p)
 {
     if (p == NULL)            return 0;
@@ -20,22 +15,18 @@ static int validateProduct(const Product *p)
     if (p->valueScore < 0.0f) return 0;
     return 1;
 }
-
-/* Double the array size when it is full. */
 static int ensureCapacity(Inventory *inv)
 {
     if (inv->count < inv->capacity) return 1;
 
     int newCap = inv->capacity * 2;
     Product *tmp = realloc(inv->items, (size_t)newCap * sizeof(Product));
-    if (tmp == NULL) return 0;       /* old array is still valid */
+    if (tmp == NULL) return 0;       
 
     inv->items = tmp;
     inv->capacity = newCap;
     return 1;
 }
-
-/* Read one line safely. Returns 0 on end-of-input. */
 static int readLine(const char *prompt, char *buf, size_t size)
 {
     printf("%s", prompt);
@@ -47,7 +38,6 @@ static int readLine(const char *prompt, char *buf, size_t size)
     return 1;
 }
 
-/* Keep asking until the user types a whole number. */
 static int readInt(const char *prompt, int *out)
 {
     char buf[64], *end;
@@ -58,8 +48,6 @@ static int readInt(const char *prompt, int *out)
         printf("  Invalid number, try again.\n");
     }
 }
-
-/* Keep asking until the user types a number (decimals allowed). */
 static int readFloat(const char *prompt, float *out)
 {
     char buf[64], *end;
@@ -70,8 +58,6 @@ static int readFloat(const char *prompt, float *out)
         printf("  Invalid number, try again.\n");
     }
 }
-
-/* Ask for every field except the ID (the caller sets the ID). */
 static int promptProductDetails(Product *p)
 {
     if (!readLine("  Name      : ", p->name, sizeof p->name))         return 0;
@@ -81,10 +67,6 @@ static int promptProductDetails(Product *p)
     if (!readFloat("  ValueScore: ", &p->valueScore))                 return 0;
     return 1;
 }
-
-/* ==================================================================
- * Create / destroy / clone
- * ================================================================== */
 
 Inventory *inventoryCreate(int initialCapacity)
 {
@@ -108,7 +90,6 @@ void inventoryFree(Inventory *inv)
     free(inv);
 }
 
-/* A separate copy, so sorting the copy never changes the original. */
 Inventory *inventoryClone(const Inventory *inv)
 {
     if (inv == NULL) return NULL;
@@ -120,10 +101,6 @@ Inventory *inventoryClone(const Inventory *inv)
     copy->count = inv->count;
     return copy;
 }
-
-/* ==================================================================
- * Core operations
- * ================================================================== */
 
 int findProductIndex(const Inventory *inv, int productID)
 {
@@ -137,7 +114,7 @@ int findProductIndex(const Inventory *inv, int productID)
 int addProduct(Inventory *inv, const Product *product)
 {
     if (inv == NULL || !validateProduct(product))   return 0;
-    if (findProductIndex(inv, product->productID) != -1) return 0; /* duplicate ID */
+    if (findProductIndex(inv, product->productID) != -1) return 0; 
     if (!ensureCapacity(inv))                       return 0;
 
     inv->items[inv->count++] = *product;
@@ -152,7 +129,7 @@ int updateProduct(Inventory *inv, int productID, const Product *newData)
     if (idx == -1) return 0;
 
     inv->items[idx] = *newData;
-    inv->items[idx].productID = productID;   /* the ID never changes */
+    inv->items[idx].productID = productID;   
     return 1;
 }
 
@@ -163,19 +140,12 @@ int deleteProduct(Inventory *inv, int productID)
     int idx = findProductIndex(inv, productID);
     if (idx == -1) return 0;
 
-    /* Shift everything after idx one step left. This keeps the
-     * remaining products in their original order (important if the
-     * array was sorted by ID for Binary Search). */
     for (int i = idx; i < inv->count - 1; i++) {
         inv->items[i] = inv->items[i + 1];
     }
     inv->count--;
     return 1;
 }
-
-/* ==================================================================
- * Display
- * ================================================================== */
 
 void displayProduct(const Product *p)
 {
@@ -198,12 +168,6 @@ void displayProducts(const Inventory *inv)
     printf("Total products: %d\n", inv->count);
 }
 
-/* ==================================================================
- * File handling
- * Line format:  ID|name|category|price|stock|valueScore
- * Blank lines and lines starting with '#' are ignored.
- * ================================================================== */
-
 int loadProductsFromFile(Inventory *inv, const char *path)
 {
     if (inv == NULL || path == NULL) return -1;
@@ -224,7 +188,6 @@ int loadProductsFromFile(Inventory *inv, const char *path)
                             &p.productID, p.name, p.category,
                             &p.price, &p.stock, &p.valueScore);
         if (fields == 6 && addProduct(inv, &p)) loaded++;
-        /* bad or duplicate lines are skipped */
     }
 
     fclose(fp);
@@ -248,10 +211,6 @@ int saveProductsToFile(const Inventory *inv, const char *path)
     fclose(fp);
     return 1;
 }
-
-/* ==================================================================
- * Interactive Product Management menu
- * ================================================================== */
 
 void productManagementMenu(Inventory *inv)
 {

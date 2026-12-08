@@ -1,30 +1,15 @@
-/* optimization.c: budget optimization for SmartBasket (0/1 Knapsack model).
- *
- * Each product can be chosen at most once. The goal is the highest total
- * valueScore without spending more than the budget.
- *
- *   Greedy             : sort by value/price, take what fits. Fast (O(n log n)),
- *                        but NOT guaranteed to be the best answer.
- *   Meet-in-the-Middle : divide-and-conquer. Split the products into two halves,
- *                        list every combination of each half, then join the best
- *                        pairs. Finds the optimal answer. About O(2^(n/2) * n).
- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 #include "optimization.h"
 
-#define EPS 0.0001          /* tolerance for decimal (floating point) rounding */
-#define MITM_MAX_ITEMS 40   /* same limit as MAX_DC_ITEMS in engine.h: 2^20 combinations per half */
-
-/* ==================================================================
- * GREEDY
- * ================================================================== */
+#define EPS 0.0001          
+#define MITM_MAX_ITEMS 40   
 
 typedef struct {
-    int    index;    /* position in the products array */
-    double ratio;    /* valueScore / price             */
+    int    index;    
+    double ratio;    
 } RatioItem;
 
 static int compareRatioDescending(const void *a, const void *b)
@@ -33,10 +18,9 @@ static int compareRatioDescending(const void *a, const void *b)
     const RatioItem *y = b;
     if (x->ratio > y->ratio) return -1;
     if (x->ratio < y->ratio) return 1;
-    return x->index - y->index;          /* tie: earlier product first */
+    return x->index - y->index;          
 }
 
-/* flags (optional, "size" bytes): flags[i] = 1 when product i is selected. */
 static OptResult greedyChoose(const Product *products, int size, float budget, char *flags)
 {
     OptResult result = {0, 0.0f, 0.0f};
@@ -49,7 +33,7 @@ static OptResult greedyChoose(const Product *products, int size, float budget, c
 
     int count = 0;
     for (int i = 0; i < size; i++) {
-        if (products[i].price > 0.0f) {  /* a price of 0 or less cannot be ranked */
+        if (products[i].price > 0.0f) {  
             items[count].index = i;
             items[count].ratio = (double)products[i].valueScore / products[i].price;
             count++;
@@ -62,7 +46,7 @@ static OptResult greedyChoose(const Product *products, int size, float budget, c
     int chosen = 0;
     for (int k = 0; k < count; k++) {
         const Product *p = &products[items[k].index];
-        if (cost + p->price <= (double)budget + EPS) {   /* does it still fit? */
+        if (cost + p->price <= (double)budget + EPS) {   
             cost += p->price;
             value += p->valueScore;
             chosen++;
@@ -82,25 +66,18 @@ OptResult greedySelect(const Product *products, int size, float budget)
     return greedyChoose(products, size, budget, NULL);
 }
 
-/* ==================================================================
- * DIVIDE-AND-CONQUER: MEET-IN-THE-MIDDLE
- * ================================================================== */
-
 typedef struct {
     double price;
     double value;
-    int    original;   /* index in the products array */
+    int    original;   
 } Candidate;
 
 typedef struct {
     double   cost;
     double   value;
-    uint32_t mask;     /* bit i set = candidate i of this half is in the combination */
+    uint32_t mask;     
 } Subset;
 
-/* Lists all 2^count combinations of the candidates. Combination number
- * "m" contains candidate i exactly when bit i of m is 1. Each combination
- * is built from an earlier one by adding one candidate: O(1) per combination. */
 static Subset *buildSubsets(const Candidate *c, int count, size_t *outSize)
 {
     size_t total = (size_t)1 << count;
@@ -138,7 +115,6 @@ static OptResult mitmChoose(const Product *products, int size, float budget, cha
     if (flags != NULL && size > 0) memset(flags, 0, (size_t)size);
     if (products == NULL || size <= 0 || budget <= 0.0f) return result;
 
-    /* Candidates: usable products only (price above 0), at most MITM_MAX_ITEMS. */
     Candidate cand[MITM_MAX_ITEMS];
     int n = 0;
     for (int i = 0; i < size && n < MITM_MAX_ITEMS; i++) {
@@ -151,11 +127,9 @@ static OptResult mitmChoose(const Product *products, int size, float budget, cha
     }
     if (n == 0) return result;
 
-    /* 1. DIVIDE: two halves. */
     int leftCount = n / 2;
     int rightCount = n - leftCount;
 
-    /* 2. List every combination of each half (cost, value). */
     size_t leftSize = 0, rightSize = 0;
     Subset *left = buildSubsets(cand, leftCount, &leftSize);
     Subset *right = buildSubsets(cand + leftCount, rightCount, &rightSize);
@@ -168,19 +142,15 @@ static OptResult mitmChoose(const Product *products, int size, float budget, cha
         free(left);
         free(right);
         free(bestUpTo);
-        return result;                       /* out of memory */
+        return result;                       
     }
 
-    /* 3. Sort the right half by cost; bestUpTo[i] = index of the most valuable
-     *    combination among right[0..i] (all of them cost no more than right[i]). */
     qsort(right, rightSize, sizeof(Subset), compareSubsetCost);
     for (size_t i = 0; i < rightSize; i++) {
         if (i == 0 || right[i].value > right[bestUpTo[i - 1]].value + EPS) bestUpTo[i] = (int)i;
         else                                                               bestUpTo[i] = bestUpTo[i - 1];
     }
 
-    /* 4. COMBINE: for each left combination, binary-search the right side for the
-     *    most expensive combination that still fits in the remaining budget. */
     double bestValue = -1.0, bestCost = 0.0;
     uint32_t bestLeftMask = 0, bestRightMask = 0;
 
@@ -211,7 +181,6 @@ static OptResult mitmChoose(const Product *products, int size, float budget, cha
         }
     }
 
-    /* 5. Report the best combination. */
     if (bestValue >= 0.0) {
         int chosen = 0;
         for (int i = 0; i < leftCount; i++) {
@@ -241,10 +210,6 @@ OptResult meetInTheMiddleSelect(const Product *products, int size, float budget)
 {
     return mitmChoose(products, size, budget, NULL);
 }
-
-/* ==================================================================
- * Printing (used by the menu)
- * ================================================================== */
 
 static void printSelection(const char *title, const Product *products, int size,
                            float budget, OptResult r, const char *flags)
