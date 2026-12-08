@@ -38,3 +38,257 @@
 1038|Bath Soap|Personal Care|32.00|60|6
 1039|Shampoo Sachet|Personal Care|7.00|150|4
 1040|Toothpaste|Personal Care|58.00|45|7
+1041|Canned Tuna|Canned|36.00|60|7
+1042|Beef Loaf|Canned|30.00|55|6
+1043|Luncheon Meat|Canned|85.00|40|6
+1044|Evaporated Milk|Dairy|32.00|70|6
+1045|Condensed Milk|Dairy|42.00|60|5
+1046|Powdered Milk|Dairy|150.00|30|8
+1047|Yogurt Cup|Dairy|28.00|40|4
+1048|Brown Rice|Grains|75.00|35|7
+1049|Corn Flakes|Grains|110.00|30|5
+1050|Pandesal Pack|Bakery|40.00|50|7
+1051|Loaf Cake|Bakery|55.00|25|4
+1052|Ensaymada|Bakery|25.00|30|4
+1053|Chicken Wings|Meat|160.00|20|7
+1054|Ground Pork|Meat|210.00|20|7
+1055|Beef Cubes|Meat|320.00|15|8
+1056|Hotdog Pack|Meat|95.00|40|6
+1057|Bangus|Meat|140.00|25|8
+1058|Shrimp|Meat|280.00|15|7
+1059|Salted Egg|Dairy|18.00|60|4
+1060|Cucumber|Produce|35.00|40|4
+1061|Eggplant|Produce|45.00|40|5
+1062|Squash|Produce|38.00|35|5
+1063|String Beans|Produce|42.00|35|5
+1064|Spinach|Produce|30.00|30|5
+1065|Lemon|Produce|60.00|25|3
+1066|Apple|Produce|120.00|30|5
+1067|Mango|Produce|95.00|30|5
+1068|Papaya|Produce|65.00|25|4
+1069|Ginger|Produce|50.00|30|4
+1070|Sweet Potato|Produce|55.00|35|5
+1071|Cola Drink|Drinks|55.00|80|4
+1072|Iced Tea|Drinks|18.00|100|4
+1073|Instant Coffee Jar|Drinks|120.00|30|6
+1074|Milk Tea Powder|Drinks|65.00|40|4
+1075|Green Tea Bag|Drinks|70.00|35|4
+1076|Chocolate Drink|Drinks|85.00|40|5
+1077|Crackers|Snacks|28.00|80|4
+1078|Cheese Puffs|Snacks|15.00|100|3
+1079|Peanuts|Snacks|32.00|70|4
+1080|Cookies|Snacks|38.00|60|4
+1081|Fish Sauce|Condiments|26.00|60|5
+1082|Oyster Sauce|Condiments|40.00|45|5
+1083|Ketchup|Condiments|30.00|60|4
+1084|Mayonnaise|Condiments|58.00|40|4
+1085|Black Pepper|Condiments|18.00|70|4
+1086|Brown Sugar|Condiments|52.00|40|5
+1087|Baking Soda|Condiments|12.00|60|3
+1088|Bleach|Household|45.00|40|5
+1089|Fabric Conditioner|Household|60.00|35|4
+1090|Trash Bags|Household|55.00|40|4
+1091|Tissue Box|Household|48.00|50|5
+1092|Dish Sponge|Household|20.00|60|4
+1093|Matches|Household|10.00|100|3
+1094|Candles|Household|25.00|50|3
+1095|Conditioner Sachet|Personal Care|8.00|140|3
+1096|Body Wash|Personal Care|95.00|30|5
+1097|Deodorant|Personal Care|85.00|35|5
+1098|Toothbrush|Personal Care|35.00|60|6
+1099|Facial Wash|Personal Care|120.00|25|4
+1100|Sanitary Napkins|Personal Care|55.00|50|7
+1101|Chicken Nuggets|Frozen|135.00|23|7
+1102|French Fries|Frozen|110.00|39|5
+1103|Longganisa Pack|Frozen|95.00|63|6
+1104|Tocino Pack|Frozen|105.00|27|6
+1105|Siomai Pack|Frozen|85.00|47|5
+1106|Jumbo Hotdog|Frozen|120.00|43|5
+1107|Fish Fillet|Frozen|150.00|28|7
+1108|Sweet Corn Kernels|Frozen|70.00|48|5
+1109|Mixed Vegetables|Frozen|80.00|34|6
+1110|Ice Cream Tub|Frozen|165.00|41|4
+1111|Ice Cream Cone|Frozen|25.00|107|3
+1112|Frozen Pizza|Frozen|190.00|29|4
+1113|Dumplings|Frozen|98.00|59|5
+1114|Squid Rings|Frozen|175.00|41|5
+1115|Beef Patty|Frozen|130.00|32|6
+1116|Hamburger Buns|Bakery|55.00|55|5
+1117|Pan de Coco|Bakery|20.00|199|4
+1118|Cheese Bread|Bakery|30.00|65|4
+1119|Garlic Bread|Bakery|60.00|46|4
+1120|Whole Wheat Bread|Bakery|62.00|44|7
+1121|Cupcake|Bakery|22.00|90|3
+1122|Brownies|Bakery|45.00|95|3
+1123|Pan de Monay|Bakery|18.00|133|5
+1124|Jasmine Rice 5kg|Grains|285.00|21|10
+1125|Glutinous Rice|Grains|75.00|70|5
+1126|Macaroni|Grains|38.00|116|5
+1127|Egg Noodles|Grains|32.00|69|5
+1128|Bihon Noodles|Grains|28.00|70|5
+1129|Canton Noodles|Grains|30.00|120|5
+1130|Sotanghon|Grains|26.00|85|4
+1131|Cornmeal|Grains|35.00|71|4
+1132|All-Purpose Flour|Grains|52.00|30|6
+1133|Breadcrumbs|Grains|40.00|58|3
+1134|Canned Mushrooms|Canned|45.00|65|4
+1135|Canned Corn|Canned|38.00|93|5
+1136|Canned Green Peas|Canned|36.00|53|4
+1137|Canned Pineapple|Canned|55.00|35|4
+1138|Fruit Cocktail|Canned|68.00|47|4
+1139|Canned Sausage|Canned|52.00|43|5
+1140|Chicken Spread|Canned|25.00|98|4
+1141|Pork and Beans|Canned|34.00|101|5
+1142|Mackerel in Tomato Sauce|Canned|28.00|106|6
+1143|Spaghetti Sauce Pouch|Canned|38.00|62|5
+1144|Coconut Milk|Canned|30.00|64|6
+1145|Cheese Spread|Canned|32.00|96|4
+1146|Banana Ketchup|Condiments|32.00|73|4
+1147|Hot Sauce|Condiments|35.00|62|3
+1148|Sweet Chili Sauce|Condiments|40.00|112|4
+1149|Barbecue Sauce|Condiments|45.00|115|3
+1150|Salad Dressing|Condiments|62.00|42|3
+1151|Sesame Oil|Condiments|78.00|47|3
+1152|Olive Oil|Condiments|240.00|24|5
+1153|Coconut Oil|Condiments|150.00|39|4
+1154|Bagoong|Condiments|48.00|77|5
+1155|Tomato Paste|Condiments|22.00|112|4
+1156|Chili Flakes|Condiments|25.00|86|3
+1157|Garlic Powder|Condiments|28.00|114|4
+1158|Paprika|Condiments|30.00|82|3
+1159|Curry Powder|Condiments|26.00|63|4
+1160|Bay Leaves|Condiments|15.00|115|3
+1161|Annatto Powder|Condiments|12.00|111|3
+1162|Seasoning Cubes|Condiments|12.00|135|5
+1163|Gravy Mix|Condiments|18.00|135|3
+1164|Sinigang Mix|Condiments|20.00|115|5
+1165|Adobo Mix|Condiments|18.00|103|5
+1166|Honey|Condiments|130.00|25|4
+1167|Strawberry Jam|Condiments|70.00|56|3
+1168|Mineral Water 1L|Drinks|18.00|114|7
+1169|Energy Drink|Drinks|35.00|117|3
+1170|Sports Drink|Drinks|40.00|61|4
+1171|Apple Juice|Drinks|52.00|57|4
+1172|Mango Juice|Drinks|50.00|111|4
+1173|Pineapple Juice|Drinks|48.00|71|4
+1174|Lemon Soda|Drinks|45.00|118|3
+1175|Root Beer|Drinks|50.00|99|3
+1176|Coconut Water|Drinks|48.00|108|5
+1177|Soy Milk|Drinks|55.00|49|5
+1178|Chocolate Milk|Drinks|38.00|112|5
+1179|Instant Choco Powder|Drinks|90.00|59|5
+1180|Ground Coffee|Drinks|180.00|33|6
+1181|3-in-1 Coffee Pack|Drinks|90.00|56|6
+1182|Popcorn|Snacks|28.00|62|3
+1183|Pretzels|Snacks|42.00|82|3
+1184|Corn Chips|Snacks|30.00|110|3
+1185|Seaweed Snack|Snacks|55.00|55|4
+1186|Fish Crackers|Snacks|20.00|130|3
+1187|Banana Chips|Snacks|45.00|107|4
+1188|Dried Mango|Snacks|85.00|69|4
+1189|Wafer|Snacks|12.00|162|3
+1190|Candy Pack|Snacks|25.00|58|2
+1191|Gummies|Snacks|32.00|68|2
+1192|Marshmallows|Snacks|38.00|112|2
+1193|Granola Bar|Snacks|24.00|84|4
+1194|Chocolate Wafer|Snacks|30.00|106|3
+1195|Pastillas|Snacks|40.00|52|3
+1196|Watermelon|Produce|120.00|42|5
+1197|Pineapple|Produce|80.00|55|5
+1198|Grapes|Produce|150.00|33|4
+1199|Pomelo|Produce|90.00|31|4
+1200|Calamansi|Produce|40.00|94|5
+1201|Avocado|Produce|110.00|42|4
+1202|Lettuce|Produce|70.00|66|5
+1203|Broccoli|Produce|95.00|53|6
+1204|Cauliflower|Produce|90.00|60|5
+1205|Bell Pepper|Produce|100.00|46|5
+1206|Green Chili|Produce|60.00|52|3
+1207|Okra|Produce|36.00|88|5
+1208|Pechay|Produce|32.00|117|5
+1209|Kangkong|Produce|20.00|124|5
+1210|Radish|Produce|40.00|55|4
+1211|Leeks|Produce|45.00|110|4
+1212|Corn on the Cob|Produce|25.00|82|5
+1213|Pumpkin|Produce|35.00|62|5
+1214|Ampalaya|Produce|45.00|99|5
+1215|Sayote|Produce|28.00|62|5
+1216|Whole Chicken|Meat|230.00|11|9
+1217|Chicken Drumsticks|Meat|150.00|26|7
+1218|Chicken Liver|Meat|85.00|49|6
+1219|Pork Chop|Meat|240.00|10|7
+1220|Pork Ribs|Meat|270.00|10|7
+1221|Beef Steak Cut|Meat|380.00|28|8
+1222|Beef Brisket|Meat|350.00|26|7
+1223|Fresh Longganisa|Meat|140.00|29|6
+1224|Bacon|Meat|190.00|36|6
+1225|Squid|Meat|220.00|21|6
+1226|Crab|Meat|300.00|18|6
+1227|Galunggong|Meat|130.00|23|8
+1228|Salmon Fillet|Meat|450.00|11|8
+1229|Mussels|Meat|90.00|39|5
+1230|Tuna Slices|Meat|210.00|16|8
+1231|Dried Danggit|Meat|160.00|20|5
+1232|Tahong Pack|Meat|75.00|44|4
+1233|Fresh Milk 1L|Dairy|98.00|46|8
+1234|All-Purpose Cream|Dairy|65.00|62|4
+1235|Cream Cheese|Dairy|95.00|46|4
+1236|Margarine|Dairy|38.00|73|5
+1237|Quick Melt Cheese|Dairy|60.00|45|5
+1238|Mozzarella|Dairy|180.00|26|4
+1239|Yogurt Drink|Dairy|22.00|92|4
+1240|Egg Dozen|Dairy|110.00|29|9
+1241|Floor Cleaner|Household|65.00|53|5
+1242|Glass Cleaner|Household|70.00|32|3
+1243|Toilet Bowl Cleaner|Household|58.00|65|5
+1244|Air Freshener|Household|85.00|68|3
+1245|Insecticide Spray|Household|125.00|43|5
+1246|Mosquito Coil|Household|35.00|70|5
+1247|Laundry Bar Soap|Household|22.00|115|6
+1248|Aluminum Foil|Household|75.00|42|3
+1249|Plastic Wrap|Household|60.00|53|3
+1250|Paper Towels|Household|50.00|112|4
+1251|Paper Napkins|Household|30.00|99|4
+1252|AA Batteries|Household|45.00|81|5
+1253|Light Bulb|Household|80.00|54|6
+1254|Extension Cord|Household|150.00|37|5
+1255|Garbage Bin Liner|Household|40.00|120|4
+1256|Hand Soap|Personal Care|55.00|50|6
+1257|Hand Sanitizer|Personal Care|60.00|61|5
+1258|Rubbing Alcohol|Personal Care|55.00|69|6
+1259|Cotton Buds|Personal Care|25.00|54|4
+1260|Cotton Balls|Personal Care|20.00|131|4
+1261|Face Mask Pack|Personal Care|45.00|104|5
+1262|Body Lotion|Personal Care|110.00|35|4
+1263|Sunscreen|Personal Care|220.00|20|4
+1264|Razor|Personal Care|40.00|61|4
+1265|Shaving Cream|Personal Care|85.00|46|3
+1266|Mouthwash|Personal Care|75.00|36|5
+1267|Dental Floss|Personal Care|55.00|38|4
+1268|Baby Powder|Personal Care|62.00|42|4
+1269|Wet Wipes|Personal Care|48.00|56|5
+1270|Diapers|Personal Care|320.00|14|8
+1271|Feminine Wash|Personal Care|90.00|43|5
+1272|Infant Formula|Baby|450.00|18|9
+1273|Baby Cereal|Baby|95.00|61|6
+1274|Baby Bottle|Baby|180.00|34|6
+1275|Baby Soap|Baby|60.00|38|5
+1276|Baby Shampoo|Baby|85.00|64|5
+1277|Baby Oil|Baby|90.00|54|4
+1278|Vitamin C Tablets|Health|120.00|21|6
+1279|Adhesive Bandages|Health|45.00|63|5
+1280|Antiseptic Solution|Health|60.00|46|5
+1281|Digital Thermometer|Health|150.00|42|6
+1282|Oral Rehydration Salts|Health|15.00|147|6
+1283|Dog Food 5kg|Pet Care|380.00|27|7
+1284|Cat Food Pouch|Pet Care|25.00|104|5
+1285|Cat Litter|Pet Care|160.00|33|5
+1286|Dog Treats|Pet Care|60.00|38|3
+1287|Fish Food|Pet Care|35.00|106|3
+1288|Pet Shampoo|Pet Care|130.00|27|3
+1289|Notebook|General|30.00|61|5
+1290|Ballpen|General|8.00|118|5
+1291|Pencil|General|6.00|192|4
+1292|Bond Paper|General|195.00|25|6
+1293|Paper Folder|General|12.00|118|3
+1294|Scotch Tape|General|25.00|52|3
