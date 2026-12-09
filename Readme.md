@@ -86,13 +86,13 @@ The folder name must be lowercase `include`. Linux and macOS treat `Include` and
 These are the signatures `main.c` calls. If you must change one, tell the group first.
 
 ```c
-/* search.h  (all return the index, or -1 if not found; comparisons may be NULL) */
+
 int linearSearch(const Product *products, int size, int productID, int *comparisons);
 int binarySearch(const Product *products, int size, int productID, int *comparisons);
 int searchProduct(const Product *products, int size, int productID, int isSorted);
 int linearSearchByName(const Product *products, int size, const char *name, int *comparisons);
 
-/* sort.h  (in place, ascending; stats may be NULL) */
+
 typedef enum { SORT_BY_ID, SORT_BY_NAME, SORT_BY_PRICE, SORT_BY_VALUE, SORT_BY_STOCK } SortCriteria;
 typedef struct { long comparisons; long swaps; } SortStats;
 void insertionSort(Product *products, int size, SortCriteria criteria, SortStats *stats);
@@ -100,20 +100,18 @@ void mergeSort(Product *products, int size, SortCriteria criteria, SortStats *st
 void heapSort(Product *products, int size, SortCriteria criteria, SortStats *stats);
 void quickSort(Product *products, int size, SortCriteria criteria, SortStats *stats);
 
-/* hash.h  (HashTable is opaque; hashInsert copies the product) */
+
 HashTable *createHashTable(int capacity);
-int  hashInsert(HashTable *table, const Product *product);          /* 1 ok, 0 fail/duplicate */
-int  hashLookup(HashTable *table, int productID, Product *result);  /* 1 found, 0 not found   */
-int  hashDelete(HashTable *table, int productID);                   /* 1 deleted, 0 not found */
+int  hashInsert(HashTable *table, const Product *product);          
+int  hashLookup(HashTable *table, int productID, Product *result); 
+int  hashDelete(HashTable *table, int productID);                   
 void freeHashTable(HashTable *table);
 void hashPrintStats(const HashTable *table);
 
-/* optimization.h  (0/1 Knapsack; both functions print their own results) */
 void greedyOptimization(const Product *products, int size, float budget);
 void divideAndConquerOptimization(const Product *products, int size, float budget);
 
-/* benchmark.h */
-void runBenchmarks(int datasetSize);   /* 100, 500, 1000, 5000 or 10000 */
+void runBenchmarks(int datasetSize);   
 ```
 
 Execution time is measured in `main.c` with `clock()`. Your module only counts comparisons and swaps.
@@ -143,21 +141,10 @@ Blank lines and lines starting with `#` are ignored. Product IDs must be unique.
 ### Git workflow
 
 ```
-git checkout -b feature/search       # create your branch (use your module name)
+git checkout -b feature/search       
 git add src/search.c include/search.h
 git commit -m "Add linear and binary search"
-git push -u origin feature/search    # then open a pull request into main
+git push -u origin feature/search   
 ```
 
 Before you start work each day: `git checkout main`, then `git pull`.
-
-## Module status
-
-- [x] product.c: product management
-- [x] main.c: menu and integration
-- [ ] search.c
-- [ ] sort.c
-- [ ] hash.c
-- [ ] optimization.c
-- [ ] benchmark.c
-- [ ] Tests, report, presentation
