@@ -1,0 +1,4 @@
+Working on the SmartBasket project was a meaningful experience and a great opportunity to apply what we learned in DSA under Ma'am Besa. Collaborating with Rayne, Lian, and Carl taught me the importance of teamwork, communication, and sharing ideas. We each had our own responsibilities, but we also helped one another to make sure our individual contributions worked properly together as one system.
+
+One of my favorite parts of the project was developing the hashing functionality, particularly the hash function, product lookup, and collision handling. I genuinely enjoyed working on it because it allowed me to understand how hashing makes product retrieval more efficient. Overall, this project helped me realize that DSA is not just about learning algorithms and their complexities but also about understanding their practical applications. Despite the challenges, I had fun throughout the development process and gained valuable experience as a Computer Science student.
+
